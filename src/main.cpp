@@ -101,7 +101,7 @@ std::string download_manifest() {
 }
 
 std::string json_field(const std::string& object, const char* field) {
-    const std::regex pattern(std::string("\\"") + field + "\\"\\s*:\\s*\\"([^\\"]*)\\"");
+    const std::regex pattern(std::string("\"") + field + "\"\\s*:\\s*\"([^\"]*)\"");
     std::smatch match;
     return std::regex_search(object, match, pattern) ? match[1].str() : "";
 }
