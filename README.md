@@ -1,37 +1,37 @@
 # Popka Launcher
 
-A lightweight Minecraft Java Edition version browser and profile manager.
+Native C++20 Minecraft Java Edition version browser and profile manager for Windows 10/11.
 
 ## Features
 
-- Reads the official Mojang version manifest.
+- Fetches Mojang's official version manifest over HTTPS using WinHTTP.
 - Browse releases, snapshots, old beta and old alpha versions.
 - Search versions by ID.
-- Save local version profiles.
-- Opens the installed official Minecraft Launcher for authenticated game launching.
-- Stores settings in `%APPDATA%/PopkaLauncher` on Windows.
+- Save local Vanilla version profiles.
+- Open the official Minecraft Launcher for authenticated game launching.
+- Native Win32 GUI. No Python or third-party runtime required.
 
-## Run
+## Build with Visual Studio 2022
 
-Requires Python 3.11 or newer. Tkinter is included with most standard Python installations.
+Install the **Desktop development with C++** workload and CMake.
 
-```bash
-python launcher.py
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
 ```
 
-No third-party Python packages are required.
+Executable: `build/Release/PopkaLauncher.exe`.
+
+## Build with MSVC Developer Command Prompt
+
+```bat
+cl /std:c++20 /EHsc /W4 /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX src\main.cpp /link winhttp.lib comctl32.lib shell32.lib /SUBSYSTEM:WINDOWS
+```
 
 ## Launching Minecraft
 
-This project manages version selection and local profiles. Actual game authentication and installation are handled by the official Minecraft Launcher. Select a version in Popka, save its profile, open the official launcher, and select that version there.
+Select a version, save its profile, and open the official launcher. Select the matching version there to install and play it. This initial C++ release browses and stores profiles; direct game installation, Fabric/Forge setup and launching the Java process are not implemented yet.
 
-## Security and downloads
+## Network behavior
 
-The app retrieves version metadata only from Mojang's public manifest endpoint. It does not collect Microsoft passwords, copy session tokens, install background services, or run hidden processes.
-
-## Roadmap
-
-- Java runtime detection.
-- Loader profile metadata for Fabric and Forge.
-- Per-profile game directory settings.
-- Download progress and integrity checks for official game assets.
+The application requests version metadata from Mojang's public manifest endpoint. Microsoft authentication and game execution remain with the official launcher.
