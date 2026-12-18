@@ -11,6 +11,8 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <thread>
+#include <stdexcept>
 
 #pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "comctl32.lib")
