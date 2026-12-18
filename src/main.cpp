@@ -108,13 +108,12 @@ std::string json_field(const std::string& object, const char* field) {
 
 std::vector<Version> parse_versions(const std::string& json) {
     std::vector<Version> result;
-    const std::regex object_pattern(R"json(\{[^{}]*\})json");
-    for (std::sregex_iterator it(json.begin(), json.end(), object_pattern), end; it != end; ++it) {
-        const auto object = it->str();
-        Version version{json_field(object, "id"), json_field(object, "type"),
-                        json_field(object, "releaseTime")};
-        if (!version.id.empty() && !version.type.empty())
-            result.push_back(std::move(version));
+    // Each version record starts with id, type, url, time and releaseTime.
+    // Match these adjacent top-level fields without trying to parse nested JSON objects.
+    const std::regex record_pattern(
+        R"json("id"\s*:\s*"([^"]+)"\s*,\s*"type"\s*:\s*"([^"]+)"\s*,\s*"url"\s*:\s*"[^"]+"\s*,\s*"time"\s*:\s*"[^"]+"\s*,\s*"releaseTime"\s*:\s*"([^"]+)")json");
+    for (std::sregex_iterator it(json.begin(), json.end(), record_pattern), end; it != end; ++it) {
+        result.push_back(Version{(*it)[1].str(), (*it)[2].str(), (*it)[3].str()});
     }
     return result;
 }
